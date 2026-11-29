@@ -8,12 +8,13 @@ import { Link } from 'react-router-dom'
 import { nanoid } from '@reduxjs/toolkit'
 
 export default function Products() {
-    const dispatch = useDispatch()
+    const dispatch = useDispatch();
 
-    const products = useSelector((state) => state.products.products)
-    const purchases = useSelector((state) => state.purchases.purchases)
-    const purchasesTotal = useSelector((state) => state.purchases.total)
-    const customers = useSelector((state) => state.customers.customers)
+    const products = useSelector((state) => state.products.products);
+    const purchases = useSelector((state) => state.purchases.purchases);
+    const purchasesTotal = useSelector((state) => state.purchases.total);
+    const customers = useSelector((state) => state.customers.customers);
+    const counter = useSelector((state) => state.purchases.counter)
 
     const [selectedProduct, setSelectedProduct] = useState(null);
     const [openRow, setOpenRow] = useState(null);
@@ -26,7 +27,7 @@ export default function Products() {
             dispatch(fetchCustomers())
         }
         if (!isProductsLoaded) {
-        dispatch(fetchProducts())
+            dispatch(fetchProducts())
         }
     }, [dispatch, isCustomersLoaded, isProductsLoaded])
 
@@ -54,14 +55,14 @@ export default function Products() {
                                                     {customers.find(c => c.id === purchase.
                                                         customerId)?.firstName}{" "}
                                                     {customers.find(c => c.id === purchase.
-                                                        customerId)?.lestName}
+                                                        customerId)?.lastName}
                                                 </Link><br />
                                                 Date of purchase: {purchase.date} <br />
                                                 <button onClick={() => {
-                                                    const rowId = `${purchase.customerId}-${index}`;
+                                                    const rowId = purchase.id;
                                                     setOpenRow(prev => prev === rowId ? null : rowId);
                                                 }}>Add</button>
-                                                {openRow === `${purchase.customerId}-${index}` && (
+                                                {openRow === purchase.id && (
                                                     <div>
                                                         <Autocomplete
                                                             options={products}
@@ -82,11 +83,13 @@ export default function Products() {
                                                             onClick={() => {
                                                                 dispatch(calculateTotal(selectedProduct.price))
                                                                 dispatch(addPurchase({
-                                                                    id: nanoid(),
-                                                                    customerId: foundCustomer.id,
+                                                                    id: counter,
+                                                                    customerId: purchase.customerId,
                                                                     productId: selectedProduct.id,
-                                                                    date: new Date().toISOString(),
+                                                                    date: new Date().toLocaleString(),
                                                                 }))
+                                                                setOpenRow(null);
+                                                                setSelectedProduct(null);
                                                             }}>
                                                             save
                                                         </button>
