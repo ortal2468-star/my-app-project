@@ -26,7 +26,7 @@ export default function Customers() {
     return (
         <div>
             <h2>Customers:</h2>
-            <table>
+            <table border ='2' >
                 <thead>
                     <tr>
                         <th>Customer Name:</th>
