@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { fetchCustomers } from './customersSlice'
-import { fetchProducts } from './productsSlice'
+import { fetchProducts, updateStock } from './productsSlice'
 import { Link } from 'react-router-dom'
 import { Autocomplete, TextField } from '@mui/material'
 import { addPurchase, calculateTotal } from './purchasesSlice'
@@ -20,6 +20,7 @@ export default function Customers() {
     const [showForm, setShowForm] = useState(false);
     const [customerId, setCustomerId] = useState(null);
     const [productId, setProductId] = useState(null);
+    const product = products.find((p) => p.id === productId)
 
     const handleBuy = () => {
         dispatch(addPurchase({
@@ -28,8 +29,8 @@ export default function Customers() {
             productId: productId,
             date: new Date().toLocaleString()
         }));
-        const product = products.find((p) => p.id === productId)
         dispatch(calculateTotal(product.price));
+        dispatch(updateStock(productId));
         setShowForm(false);
         setCustomerId(null);
         setProductId(null);
@@ -43,9 +44,6 @@ export default function Customers() {
             dispatch(fetchProducts())
         }
     }, [dispatch, isCustomersLoaded, isProductsLoaded])
-    useEffect(()=>{
-        console.log(purchases);
-    }, [purchases])
 
     return (
         <div>
@@ -103,7 +101,7 @@ export default function Customers() {
                             <TextField {...params} label="Select Product" />
                         )}
                     />
-                    <button disabled={!productId} onClick={handleBuy}>Buy</button>
+                    <button disabled={!product || product.stock <= 0} onClick={handleBuy}>Buy</button>
                 </div>
             )}
         </div>

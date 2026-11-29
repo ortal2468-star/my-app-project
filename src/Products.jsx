@@ -5,7 +5,7 @@ import { fetchCustomers } from './customersSlice'
 import { useDispatch, useSelector } from 'react-redux'
 import { Autocomplete, Grid, Typography, TextField } from '@mui/material'
 import { Link } from 'react-router-dom'
-import { nanoid } from '@reduxjs/toolkit'
+import { updateStock } from './productsSlice'
 
 export default function Products() {
     const dispatch = useDispatch();
@@ -79,7 +79,7 @@ export default function Products() {
                                                             )}
                                                         />
                                                         <button
-                                                            disabled={!selectedProduct}
+                                                            disabled={!selectedProduct || selectedProduct.stock <= 0}
                                                             onClick={() => {
                                                                 dispatch(calculateTotal(selectedProduct.price))
                                                                 dispatch(addPurchase({
@@ -88,6 +88,7 @@ export default function Products() {
                                                                     productId: selectedProduct.id,
                                                                     date: new Date().toLocaleString(),
                                                                 }))
+                                                                dispatch(updateStock(selectedProduct.id));
                                                                 setOpenRow(null);
                                                                 setSelectedProduct(null);
                                                             }}>

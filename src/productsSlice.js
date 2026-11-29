@@ -26,15 +26,24 @@ const productsSlice = createSlice({
             state.products = state.products.filter(
                 p => p.id !== action.payload.id);
 
+        },
+        updateStock: (state, action) => {
+            const product = state.products.find(
+                p => p.id === action.payload);
+            if(product && product.stock > 0){
+                product.stock--;
+            }
         }
     },
     extraReducers: (builder) => {
         builder.addCase(fetchProducts.rejected, (state) => { state.products = [] })
-        builder.addCase(fetchProducts.fulfilled, (state, action) => { state.products = action.payload.products ;
-             state.isLoaded = true })
+        builder.addCase(fetchProducts.fulfilled, (state, action) => {
+            state.products = action.payload.products;
+            state.isLoaded = true
+        })
         builder.addCase(fetchProducts.pending, (state) => { state.products = [] })
     }
 })
 
-export const { updateProduct, deleteProduct } = productsSlice.actions;
+export const { updateProduct, deleteProduct, updateStock } = productsSlice.actions;
 export default productsSlice.reducer;
