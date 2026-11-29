@@ -35,7 +35,7 @@ export default function Products() {
         <div>
 
             <h2>Products</h2>
-            <div>Total purchases : {purchasesTotal}</div>
+            <div>Total purchases : {purchasesTotal.toFixed(2)}</div>
 
             <div>
                 <Grid container spacing={2}>
