@@ -46,7 +46,7 @@ export default function Products() {
                                 <Typography variant='h6'>Quantity: {product.stock}</Typography>
                                 <div>Customers who purchased:
                                     {purchases.filter((purchase) => purchase.productId === product.id)
-                                        .map((purchase, index) => {
+                                        .map((purchase, index) => (
 
                                             <div key={purchase.id}>
                                                 Customers Name:
@@ -56,7 +56,7 @@ export default function Products() {
                                                     {customers.find(c => c.id === purchase.
                                                         customerId)?.lestName}
                                                 </Link><br />
-                                                Date of purchase: {new Date(purchase.date).toLocaleString()} <br />
+                                                Date of purchase: {purchase.date} <br />
                                                 <button onClick={() => {
                                                     const rowId = `${purchase.customerId}-${index}`;
                                                     setOpenRow(prev => prev === rowId ? null : rowId);
@@ -95,7 +95,7 @@ export default function Products() {
 
                                             </div>
 
-                                        })}
+                                        ))}
                                 </div>
                             </Grid>
                         ))}
