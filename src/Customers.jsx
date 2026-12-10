@@ -9,18 +9,18 @@ import { addPurchase, calculateTotal } from './purchasesSlice'
 export default function Customers() {
     const dispatch = useDispatch()
 
-    const customers = useSelector((state) => state.customers.customers)
-    const products = useSelector((state) => state.products.products)
-    const purchases = useSelector((state) => state.purchases.purchases)
-    const counter = useSelector((state) => state.purchases.counter)
+    const customers = useSelector((state) => state.customers.customers);
+    const products = useSelector((state) => state.products.products);
+    const purchases = useSelector((state) => state.purchases.purchases);
+    const counter = useSelector((state) => state.purchases.counter);
 
-    const isCustomersLoaded = useSelector((state) => state.customers.isLoaded)
-    const isProductsLoaded = useSelector((state) => state.products.isLoaded)
+    const isCustomersLoaded = useSelector((state) => state.customers.isLoaded);
+    const isProductsLoaded = useSelector((state) => state.products.isLoaded);
 
     const [showForm, setShowForm] = useState(false);
     const [customerId, setCustomerId] = useState(null);
     const [productId, setProductId] = useState(null);
-    const product = products.find((p) => p.id === productId)
+    const product = products.find((p) => p.id === productId);
 
     const handleBuy = () => {
         dispatch(addPurchase({
@@ -38,10 +38,10 @@ export default function Customers() {
 
     useEffect(() => {
         if (!isCustomersLoaded) {
-            dispatch(fetchCustomers())
+            dispatch(fetchCustomers());
         }
         if (!isProductsLoaded) {
-            dispatch(fetchProducts())
+            dispatch(fetchProducts());
         }
     }, [dispatch, isCustomersLoaded, isProductsLoaded])
 
@@ -90,7 +90,7 @@ export default function Customers() {
             {showForm && (
                 <div>
                     <h3>Buy New Product:</h3>
-                    <h4>Select Product:</h4>
+                    <h5>Select Product:</h5>
                     <Autocomplete
                         options={products}
                         getOptionLabel={(product) => product.title}

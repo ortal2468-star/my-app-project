@@ -14,20 +14,20 @@ export default function Products() {
     const purchases = useSelector((state) => state.purchases.purchases);
     const purchasesTotal = useSelector((state) => state.purchases.total);
     const customers = useSelector((state) => state.customers.customers);
-    const counter = useSelector((state) => state.purchases.counter)
+    const counter = useSelector((state) => state.purchases.counter);
 
     const [selectedProduct, setSelectedProduct] = useState(null);
     const [openRow, setOpenRow] = useState(null);
 
-    const isCustomersLoaded = useSelector((state) => state.customers.isLoaded)
-    const isProductsLoaded = useSelector((state) => state.products.isLoaded)
+    const isCustomersLoaded = useSelector((state) => state.customers.isLoaded);
+    const isProductsLoaded = useSelector((state) => state.products.isLoaded);
 
     useEffect(() => {
         if (!isCustomersLoaded) {
-            dispatch(fetchCustomers())
+            dispatch(fetchCustomers());
         }
         if (!isProductsLoaded) {
-            dispatch(fetchProducts())
+            dispatch(fetchProducts());
         }
     }, [dispatch, isCustomersLoaded, isProductsLoaded])
 
@@ -64,6 +64,7 @@ export default function Products() {
                                                 }}>Add</button>
                                                 {openRow === purchase.id && (
                                                     <div>
+                                                        <h5>Select Product:</h5>
                                                         <Autocomplete
                                                             options={products}
                                                             getOptionLabel={(option) => option.title}
