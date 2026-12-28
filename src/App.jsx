@@ -15,19 +15,39 @@ function App() {
 
       <h1>App Project Store</h1>
 
+      <nav className="navbar">
+
+        <NavLink to="/"
+          className={({ isActive }) => isActive ? "active" : ""}>
+          Menu
+        </NavLink>
+
+        <NavLink to="/Products"
+          className={({ isActive }) => isActive ? "active" : ""}>
+          Products
+        </NavLink>
+
+        <NavLink to="/Customers"
+          className={({ isActive }) => isActive ? "active" : ""}>
+          Customers
+        </NavLink>
+
+        <NavLink to="/Purchases"
+          className={({ isActive }) => isActive ? "active" : ""}>
+          Purchases
+        </NavLink>
+
+      </nav>
+
       <Routes>
         <Route path="/" element={<Menu />}></Route>
         <Route path="/Products" element={<Products />} />
         <Route path="/Customers" element={<Customers />} />
         <Route path="/Purchases" element={<Purchases />} />
         <Route path="/EditProduct/:productId" element={<EditProduct />} />
-        <Route path="/EditCustomer/:customerName" element={<EditCustomer />} />
+        <Route path="/EditCustomer/:customerId" element={<EditCustomer />} />
       </Routes>
 
-      <NavLink to="/" className={({ isActive }) => isActive ? "active" : ""}>Menu</NavLink>&nbsp;|&nbsp;
-      <NavLink to="/Products" className={({ isActive }) => isActive ? "active" : ""}>Products</NavLink>&nbsp;|&nbsp;
-      <NavLink to="/Customers" className={({ isActive }) => isActive ? "active" : ""}>Customers</NavLink>&nbsp;|&nbsp;
-      <NavLink to="/Purchases" className={({ isActive }) => isActive ? "active" : ""}>Purchases</NavLink>&nbsp;|&nbsp;
     </div>
   )
 }

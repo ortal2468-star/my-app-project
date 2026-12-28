@@ -4,6 +4,7 @@ import { useParams, Link } from 'react-router-dom';
 import { fetchCustomers, updateCustomer, deleteCustomer } from './customersSlice';
 import { fetchProducts } from './productsSlice'
 import { deletePurchasesByCustomer } from './purchasesSlice'
+import { TextField, Button } from '@mui/material'
 
 export default function EditCustomer() {
   const dispatch = useDispatch()
@@ -41,25 +42,29 @@ export default function EditCustomer() {
 
   return (
     <div>
-      EditCustomer:
+      <h2>Edit Customer</h2>
       <div>
-        Customer  First Name: <input
-          type="text"
+        <TextField 
+          label="First Name"
+          sx={{ width:"50%", margin:"10px" }}
           value={firstName}
           onChange={(e) => setFirstName(e.target.value)} /><br />
-        Customer  Last Name: <input
-          type="text"
+        <TextField
+          label="Last Name"
+          sx={{ width:"50%", margin:"10px" }}
           value={lastName}
           onChange={(e) => setLastName(e.target.value)} /><br />
-        Customer Email: <input
-          type="text"
+        <TextField
+          label="Email"
+          sx={{ width:"50%", margin:"10px" }}
           value={email}
           onChange={(e) => setEmail(e.target.value)} /><br />
-        Customer Phone: <input
-          type="text"
+        <TextField
+          label="Phone"
+          sx={{ width:"50%", margin:"10px" }}
           value={phone}
           onChange={(e) => setPhone(e.target.value)} /><br />
-        <button disabled={!foundCustomer} onClick={() => {
+        <Button variant="contained" sx={{margin: "10px"}} disabled={!foundCustomer} onClick={() => {
           dispatch(updateCustomer({
             id: foundCustomer.id,
             firstName: firstName,
@@ -67,15 +72,15 @@ export default function EditCustomer() {
             email: email,
             phone: phone
           }))
-        }}>Update</button>
-        <button disabled={!foundCustomer} onClick={() => {
+        }}>Update</Button>
+        <Button variant="contained" color="error" sx={{margin: "10px"}} disabled={!foundCustomer} onClick={() => {
           dispatch(deleteCustomer({
             id: foundCustomer.id
           }));
           dispatch(deletePurchasesByCustomer({
             customerId: foundCustomer.id
           }));
-        }}>Delete</button>
+        }}>Delete</Button>
       </div>
       <div>
         products purchased by this customer:

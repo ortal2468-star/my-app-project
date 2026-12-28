@@ -1,4 +1,25 @@
-.active{
-    color: gold;
+.navbar {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.navbar a {
+    text-decoration: none;
+    background-color: #e3f2fd;
+    color: #1976d2;
+    padding: 10px 20px;
+    border-radius: 6px;
     font-weight: bold;
+}
+
+.navbar a:hover {
+    background-color: #bbdefb;
+}
+
+.navbar a.active {
+    background-color: #1976d2;
+    color: white;
 }

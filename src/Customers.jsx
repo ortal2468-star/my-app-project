@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { fetchCustomers } from './customersSlice'
 import { fetchProducts, updateStock } from './productsSlice'
 import { Link } from 'react-router-dom'
-import { Autocomplete, TextField } from '@mui/material'
+import { Autocomplete, TextField ,Button} from '@mui/material'
 import { addPurchase, calculateTotal } from './purchasesSlice'
 
 export default function Customers() {
@@ -48,8 +48,13 @@ export default function Customers() {
     return (
         <div>
             <h2>Customers:</h2>
-            <table border='2' >
-                <thead>
+            <table border="1" cellPadding="10"
+                style={{ 
+                    borderCollapse: 'collapse', 
+                    width: '80%', 
+                    margin: "20px auto" 
+                    }}>
+                <thead style={{ backgroundColor: '#f2f2f2' }}>
                     <tr>
                         <th>Customer Name:</th>
                         <th>Purchased Products:</th>
@@ -75,10 +80,10 @@ export default function Customers() {
                                     })}
                                 </td>
                                 <td>
-                                    <button onClick={() => {
+                                    <Button variant="contained" sx={{margin: "10px"}} onClick={() => {
                                         setShowForm(true);
                                         setCustomerId(customer.id);
-                                    }}>Buy Product</button>
+                                    }}>Buy Product</Button>
                                 </td>
                             </tr>
                         )
@@ -101,7 +106,9 @@ export default function Customers() {
                             <TextField {...params} label="Select Product" />
                         )}
                     />
-                    <button disabled={!product || product.stock <= 0} onClick={handleBuy}>Buy</button>
+                    <Button variant="contained" sx={{margin: "10px"}} disabled={!product || product.stock <= 0} onClick={handleBuy}>
+                        Buy
+                    </Button>
                 </div>
             )}
         </div>

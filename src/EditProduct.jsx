@@ -5,6 +5,7 @@ import { useParams } from 'react-router-dom'
 import { deletePurchases } from './purchasesSlice'
 import { fetchProducts, updateProduct, deleteProduct } from './productsSlice'
 import { fetchCustomers } from './customersSlice';
+import { TextField ,Button} from '@mui/material'
 
 
 export default function EditProduct() {
@@ -42,36 +43,41 @@ export default function EditProduct() {
 
   return (
     <div>
-      EditProduct:
+      <h2>Edit Product</h2>
       <div>
-        Product Name: <input
-          type="text"
+        <TextField
+          label="Product Name"
+          sx={{ width:"50%", margin:"10px" }}
           value={titel}
           onChange={(e) => setTitel(e.target.value)} /><br />
-        Product Price: <input
-          type="text"
+        <TextField
+          label="Product Price"
+          sx={{ width:"50%", margin:"10px" }}
+          type="number"
           value={price}
           onChange={(e) => setPrice(e.target.value)} /><br />
-        Product Quantity: <input
-          type="text"
+        <TextField
+          label="Product Quantity"
+          sx={{ width:"50%", margin:"10px" }}
+          type="number"
           value={stock}
           onChange={(e) => setStock(e.target.value)} /><br />
-        <button disabled={!foundProduct} onClick={() => {
+        <Button variant="contained" sx={{margin: "10px"}} disabled={!foundProduct} onClick={() => {
           dispatch(updateProduct({
             id: foundProduct.id,
             title: titel,
             price: Number(price),
             stock: Number(stock)
           }))
-        }}>Update</button>
-        <button disabled={!foundProduct} onClick={() => {
+        }}>Update</Button>
+        <Button variant="contained" color="error" sx={{margin: "10px"}} disabled={!foundProduct} onClick={() => {
           dispatch(deleteProduct({
             id: foundProduct.id
           }));
           dispatch(deletePurchases({
             productId: foundProduct.id
           }));
-        }}>Delete</button>
+        }}>Delete</Button>
 
       </div>
       <div>
