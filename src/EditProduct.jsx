@@ -91,7 +91,7 @@ export default function EditProduct() {
                   {customers.find(c => c.id === purchase.
                     customerId)?.firstName}{" "}
                   {customers.find(c => c.id === purchase.
-                    customerId)?.lestName}
+                    customerId)?.lastName}
                 </Link><br />
               </div>
             ))}

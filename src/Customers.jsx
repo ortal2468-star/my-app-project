@@ -4,7 +4,7 @@ import { fetchCustomers } from './customersSlice'
 import { fetchProducts, updateStock } from './productsSlice'
 import { Link } from 'react-router-dom'
 import { Autocomplete, TextField ,Button} from '@mui/material'
-import { addPurchase, calculateTotal } from './purchasesSlice'
+import { addPurchase } from './purchasesSlice'
 
 export default function Customers() {
     const dispatch = useDispatch()
@@ -29,7 +29,6 @@ export default function Customers() {
             productId: productId,
             date: new Date().toLocaleString()
         }));
-        dispatch(calculateTotal(product.price));
         dispatch(updateStock(productId));
         setShowForm(false);
         setCustomerId(null);
@@ -83,6 +82,7 @@ export default function Customers() {
                                     <Button variant="contained" sx={{margin: "10px"}} onClick={() => {
                                         setShowForm(true);
                                         setCustomerId(customer.id);
+                                        setProductId(null);
                                     }}>Buy Product</Button>
                                 </td>
                             </tr>
@@ -98,6 +98,7 @@ export default function Customers() {
                     <h5>Select Product:</h5>
                     <Autocomplete
                         options={products}
+                        value={product?? null}
                         getOptionLabel={(product) => product.title}
                         onChange={(event, value) => {
                             setProductId(value?.id ?? null)

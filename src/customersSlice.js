@@ -21,6 +21,10 @@ const customersSlice = createSlice({
                 customer.lastName = action.payload.lastName;
                 customer.email = action.payload.email;
                 customer.phone = action.payload.phone;
+                customer.address = {
+                    ...customer.address,
+                    city: action.payload.city
+                };
             }
         },
         deleteCustomer: (state, action) => {

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { fetchProducts } from './productsSlice'
-import { calculateTotal, addPurchase } from './purchasesSlice'
+import { addPurchase } from './purchasesSlice'
 import { fetchCustomers } from './customersSlice'
 import { useDispatch, useSelector } from 'react-redux'
 import { Autocomplete, Grid, Typography, TextField, Card, Button } from '@mui/material'
@@ -12,8 +12,13 @@ export default function Products() {
 
     const products = useSelector((state) => state.products.products);
     const purchases = useSelector((state) => state.purchases.purchases);
-    const purchasesTotal = useSelector((state) => state.purchases.total);
-    const customers = useSelector((state) => state.customers.customers);
+    const purchasesTotal = purchases.reduce((total, purchase) => {
+        const product = products.find(
+            p => p.id === purchase.productId
+        );
+
+        return total + (product?.price ?? 0);
+    }, 0); const customers = useSelector((state) => state.customers.customers);
     const counter = useSelector((state) => state.purchases.counter);
 
     const [selectedProduct, setSelectedProduct] = useState(null);
@@ -32,18 +37,18 @@ export default function Products() {
     }, [dispatch, isCustomersLoaded, isProductsLoaded])
 
     return (
-        <Typography 
-        variant="h6" 
-        component="div" 
-        sx={{ marginBottom: "25px" }}
+        <Typography
+            variant="h6"
+            component="div"
+            sx={{ marginBottom: "25px" }}
         >
             <h2>Products</h2>
             Total Purchases: {purchasesTotal.toFixed(2)}$
             <div>
                 <Grid container
-                 spacing={2} 
-                 justifyContent="center" 
-                 sx={{ width: "90%", margin: "30px auto 0" }}>
+                    spacing={2}
+                    justifyContent="center"
+                    sx={{ width: "90%", margin: "30px auto 0" }}>
                     {
                         products.map((product) => (
                             <Grid key={product.id} item xs={12} sm={6} md={4}>
@@ -71,8 +76,9 @@ export default function Products() {
                                                             customerId)?.lastName}
                                                     </Link><br />
                                                     Date of purchase: {purchase.date} <br />
-                                                    <Button variant="contained" sx={{margin: "10px"}} onClick={() => {
+                                                    <Button variant="contained" sx={{ margin: "10px" }} onClick={() => {
                                                         const rowId = purchase.id;
+                                                        setSelectedProduct(null);
                                                         setOpenRow(prev => prev === rowId ? null : rowId);
                                                     }}>Add</Button>
                                                     {openRow === purchase.id && (
@@ -92,10 +98,9 @@ export default function Products() {
                                                                     />
                                                                 )}
                                                             />
-                                                            <Button variant="contained" sx={{margin: "10px"}}
+                                                            <Button variant="contained" sx={{ margin: "10px" }}
                                                                 disabled={!selectedProduct || selectedProduct.stock <= 0}
                                                                 onClick={() => {
-                                                                    dispatch(calculateTotal(selectedProduct.price))
                                                                     dispatch(addPurchase({
                                                                         id: counter,
                                                                         customerId: purchase.customerId,
